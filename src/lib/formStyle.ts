@@ -32,6 +32,11 @@ export const formStyle = css`
       .error-message {
         color: #ff3333;
       }
+
+      button.transparent {
+        color: inherit;
+        border-color: rgb(0 0 0 / 22%);
+      }
     }
     &.bg-pattern {
       .field {
@@ -271,6 +276,12 @@ export const formStyle = css`
       }
     }
 
+    .sub-title {
+      opacity: 0.81;
+      font-size: 90%;
+      margin: -0.9rem 0 var(--space-lite) 0;
+    }
+
     a,
     input,
     button {
@@ -282,14 +293,23 @@ export const formStyle = css`
       margin-bottom: var(--space-lite);
     }
 
-    a {
+    a,
+    .link {
       text-align: center;
       color: var(--orange);
       text-decoration: none;
       font-weight: 500;
       transition: var(--transition);
+      background: none;
+      border: none;
+      cursor: pointer;
       &:hover {
-        scale: 1.02;
+        box-shadow: 0px 10px 9px 1px rgba(0 ,0, 0, 0.33);
+        transform: translateY(-0.2rem);
+      }
+      &:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: 0px 9px 3px 0 rgba(0 ,0, 0, 0.33);
       }
     }
   }

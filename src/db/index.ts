@@ -28,14 +28,17 @@ export * from '@src/db/queryStaffLeads'
 
 
 // tables
+export * from '@src/db/schema/AssetUsefulLife'
 export * from '@src/db/schema/Contact'
 export * from '@src/db/schema/ContactUsMessage'
+export * from '@src/db/schema/FunctionalClass'
 export * from '@src/db/schema/Job__Client'
 export * from '@src/db/schema/Job__Trade'
 export * from '@src/db/schema/Job'
 export * from '@src/db/schema/JobLead'
 export * from '@src/db/schema/JobStatus'
 export * from '@src/db/schema/LeadStatus'
+export * from '@src/db/schema/LedgerAccount'
 export * from '@src/db/schema/MagicToken'
 export * from './schema/Objective__Assignee'
 export * from './schema/Objective__Tag'

@@ -28,15 +28,15 @@ export const Accordion = (({ items }) => {
   return <>
     {
       items.map((item, i) => {
-        const ns = item.namespace ?? ''
+        const ns = item.namespace ?? i
 
         return <>
           <div class={`accordion-item ${item.startOpen ? 'open' : ''}`} data-accordion-index={i}>
-            <div class="accordion-header" id={`accordion-header-${ns}-${i}`} role="button" tabindex={0} aria-expanded={item.startOpen} aria-controls={`accordion-body-${ns}-${i}`}>
+            <div class="accordion-header" id={`accordion-header-${ns}`} role="button" tabindex={0} aria-expanded={item.startOpen} aria-controls={`accordion-body-${ns}`}>
               <img src="/img/chevron.svg" class="accordion-chevron" aria-hidden="true" />
               <div class="accordion-title">{item.header}</div>
             </div>
-            <div class="accordion-body" id={`accordion-body-${ns}-${i}`} role="region" aria-labelledby={`accordion-header-${ns}-${i}`}>{item.body}</div>
+            <div class="accordion-body" id={`accordion-body-${ns}`} role="region" aria-labelledby={`accordion-header-${ns}`}>{item.body}</div>
           </div>
         </>
       })

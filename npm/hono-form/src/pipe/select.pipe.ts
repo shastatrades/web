@@ -41,7 +41,10 @@ export function pipeSelect<const T extends readonly string[]>( // overload: opti
   })
 
   // undefined → undefined
+  // ""        → undefined   (native <select> "nothing selected")
+  // "  "      → undefined
   // "admin"   → "admin"
+  // "  admin" → "admin"     (trimmed)
   // "hacker"  → errorInvalid
   ```
  *
@@ -53,17 +56,26 @@ export function pipeSelect<const T extends readonly string[]>( // overload: opti
 export function pipeSelect(
   props: SelectPipeProps<readonly string[]>,
 ): unknown {
-  const picklistStep = v.picklist(props.values, props.errorInvalid)
-
   if (props.optional === true) {
-    return v.optional(v.pipe(v.string(), v.trim(), picklistStep))
+    return v.pipe(
+      v.optional(v.string()),
+      v.transform((s) => {
+        if (s === undefined) return undefined
+        const trimmed = s.trim()
+        return trimmed === '' ? undefined : trimmed
+      }),
+      v.check(
+        (s) => s === undefined || props.values.includes(s),
+        props.errorInvalid,
+      ),
+    )
   }
 
   return v.pipe(
     v.string(),
     v.trim(),
     v.minLength(1, props.errorMissing),
-    picklistStep,
+    v.picklist(props.values, props.errorInvalid),
   )
 }
 

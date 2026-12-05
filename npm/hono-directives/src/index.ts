@@ -79,33 +79,35 @@ function getRegistry() {
 
 async function processElements(elements: Iterable<Element>) {
   const registry = getRegistry()
+  const arr = Array.from(elements)
 
-  for (const el of elements) {
-    const raw = el.getAttribute('data-directive')
-    if (!raw) continue
+  // resolve every directive module in parallel.
+  const resolved = await Promise.all(
+    arr.map(async el => {
+      const raw = el.getAttribute('data-directive')
+      if (!raw) return null
 
-    let parsed: { name: string; args: any[] }
+      let parsed: { name: string; args: any[] }
+      try {
+        parsed = JSON.parse(raw)
+      } catch {
+        console.warn(`Invalid JSON in data-directive: ${raw}`, el)
+        return null
+      }
 
-    try {
-      parsed = JSON.parse(raw)
-    } catch {
-      console.warn(`Invalid JSON in data-directive: ${raw}`, el)
-      continue
-    }
+      const loader = registry[parsed.name]
+      if (!loader) {
+        console.warn(`Directive "${parsed.name}" not found for element`, el)
+        return null
+      }
 
-    const { name, args = [] } = parsed
-    const loader = registry[name]
+      const mod = await loader()
+      return { el, fn: mod.default, args: parsed.args ?? [] }
+    })
+  )
 
-    if (!loader) {
-      console.warn(`Directive "${name}" not found for element`, el)
-      continue
-    }
-
-    const mod = await loader()
-    const directiveFn = mod.default
-
-    if (typeof directiveFn === 'function') {
-      directiveFn(el, ...args)
-    }
+  // run serially in document order so parent directives finish before their descendants' directives begin).
+  for (const r of resolved) {
+    if (r && typeof r.fn === 'function') r.fn(r.el, ...r.args)
   }
 }

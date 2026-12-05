@@ -28,14 +28,6 @@ export const mdStyle = css`
       margin-top: 0;
     }
 
-    hr {
-      height: 1px;
-      width: 100%;
-      border: none;
-      background: linear-gradient(90deg, transparent 0%, rgba(6, 27, 14, 0.1) 9%, rgba(6, 27, 14, 0.1) 91%, transparent 100%);
-      margin: var(--space-huge) 0;
-    }
-
     a {
       color: var(--orange);
       text-decoration: none;

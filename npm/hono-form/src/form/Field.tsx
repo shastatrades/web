@@ -19,6 +19,7 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
     case 'password':
     case 'datetime-local':
       field = <input
+        {...props.attrs}
         type={props.type}
         id={fieldID}
         name={props.name}
@@ -27,12 +28,13 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
         aria-describedby={errorID}
         aria-required={props.required ? "true" : undefined}
         {
-          ...((props.type === 'datetime-local' && props.now) && { 'data-directive': localNow() })
+        ...((props.type === 'datetime-local' && props.now) && { 'data-directive': localNow() })
         } />
       break
     case 'textarea':
       field = <>
         <textarea
+          {...props.attrs}
           id={fieldID}
           name={props.name}
           placeholder={props.placeholder ?? ''}
@@ -44,6 +46,7 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
     case 'select':
       field = <>
         <select
+          {...props.attrs}
           id={fieldID}
           name={props.name}
           aria-describedby={errorID}
@@ -80,6 +83,7 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
         return <>
           <div class="checkbox">
             <input
+              {...props.attrs}
               type="checkbox"
               id={id}
               name={props.name}
@@ -115,6 +119,13 @@ export type FieldOption = {
   readonly label: string,
 }
 
+/**
+ * Arbitrary HTML attributes forwarded verbatim to the underlying form control.
+ * Use for things like `autocomplete`, `min`, `max`, `step`, `pattern`, `inputmode`, `disabled`, etc.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type FieldAttrs = Record<string, any>
+
 export type FieldProps =
   | FieldPropsSelect
   | FieldPropsCheckbox
@@ -128,6 +139,13 @@ type FieldPropsBase = {
   required?: boolean,
   placeholder?: string,
   label?: string,
+  /**
+   * Extra HTML attributes to apply to the underlying form control.
+   * @example
+   *   <Field type="text" name="email" prefix="contact" attrs={{ autocomplete: 'off' }} />
+   *   <Field type="number" name="age"  prefix="contact" attrs={{ min: 0, max: 120 }} />
+   */
+  attrs?: FieldAttrs,
 }
 
 

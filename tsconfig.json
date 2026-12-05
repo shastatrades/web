@@ -1,4 +1,4 @@
-// app/tsconfig.json
+// web/tsconfig.json
 
 {
   "include": [

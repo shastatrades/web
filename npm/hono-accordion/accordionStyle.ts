@@ -60,14 +60,6 @@ export const accordionStyle = css`
       overflow: hidden;
       transition: var(--transition);
       height: 0; /* will be set by JavaScript */
-
-      > *:first-child {
-        margin-block: var(--space-lite);
-      }
-
-      > *:last-child {
-        margin-bottom: 0;
-      }
     }
   }
 `

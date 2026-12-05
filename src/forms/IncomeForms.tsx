@@ -1,4 +1,4 @@
-// web/src/finances/IncomeForms.tsx
+// web/src/forms/IncomeForms.tsx
 
 import { Field } from '@hono-form'
 import type { FC } from 'hono/jsx'
@@ -20,12 +20,22 @@ import { enumPledgeFrequencies } from '@src/enums/pledgeFrequencies.enum'
 
 export const IncomeForms = (() => {
   return <>
-    <div data-directive={bindAccordionItems()} class="inflow-forms">
+    <div data-directive={bindAccordionItems()}>
       <Accordion items={[
         metDonor(),
         donationReceived(),
+      ]} />
+
+      <hr />
+
+      <Accordion items={[
         pledgeReceived(),
         pledgePaymentReceived(),
+      ]} />
+
+      <hr />
+
+      <Accordion items={[
         foundGrant(),
         appliedToGrant(),
         wonGrant(),
@@ -85,7 +95,7 @@ function donationReceived(): AccordionItem {
 
         <Field type="select" label="Donor *" name="type" options={examples} prefix="donation-received" />
         <Field type="number" label="Amount ($ USD) *" name="amount" prefix="donation-received" />
-        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="donation-received" />
+        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.value }))} prefix="donation-received" />
         <Field type="datetime-local" label="Date & Time Received *" name="dateReceived" prefix="donation-received" now={true} />
 
         <button type="submit" class="primary">Save Donation</button>
@@ -114,7 +124,7 @@ function pledgeReceived(): AccordionItem {
         <Field type="select" label="Frequency *" name="type" options={enumPledgeFrequencies.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="pledge-received" />
         <Field type="number" label="Frequency Quantity *" name="amount" prefix="pledge-received" />
         <Field type="number" label="Amount @ Each Frequency ($ USD) *" name="amount" prefix="pledge-received" />
-        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="pledge-received" />
+        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.value }))} prefix="pledge-received" />
         <Field type="textarea" label="Notes" name="notes" prefix="pledge-received" placeholder="Pay $5k when we've completed three jobs for low or medium income families" />
         <button type="submit" class="primary">Save Pledge</button>
       </form>
@@ -141,7 +151,7 @@ function pledgePaymentReceived(): AccordionItem {
         <Field type="select" label="Pledge *" name="type" options={examples} prefix="pledge-payment-received" />
         <Field type="number" label="Amount ($ USD) *" name="amount" prefix="pledge-payment-received" />
         <Field type="datetime-local" label="Date & Time Received *" name="dateReceived" now={true} prefix="pledge-payment-received" />
-        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="pledge-payment-received" />
+        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.value }))} prefix="pledge-payment-received" />
 
         <button type="submit" class="primary">Save Payment</button>
       </form>
@@ -155,18 +165,18 @@ function foundGrant() {
     header: <>
       <div class="with-icon">
         <span class="icon" dangerouslySetInnerHTML={{ __html: svgExplore }}></span>
-        <h2>Found a Lovely Grant</h2>
+        <h2>Found a Grant</h2>
       </div>
     </>,
     body: <>
       <form class="form-card bg-white">
         <div class="title has-icon">
           <span class="icon" dangerouslySetInnerHTML={{ __html: svgExplore }}></span>
-          <span>Found a Lovely Grant</span>
+          <span>Found a Grant</span>
         </div>
 
         <Field type="text" label="Organization - Grant Name *" name="organizationAndGrantName" prefix="found-grant" placeholder="COYA - Student's First" />
-        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="found-grant" />
+        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.value }))} prefix="found-grant" />
         <Field type="datetime-local" label="Submission Due Date & Time" name="submissionDueDateTime" prefix="found-grant" />
         <Field type="number" label="Estimated Amount ($ USD)" name="amount" prefix="found-grant" />
         <Field type="select" label="Fit Score *" name="fund" options={enumGrantFit.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="found-grant" />
@@ -219,7 +229,7 @@ function wonGrant(): AccordionItem {
 
         <Field type="select" label="Grant *" name="type" options={examples} prefix="won-grant" />
         <Field type="number" label="Awarded Amount ($ USD) *" name="amount" prefix="won-grant" />
-        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.label }))} prefix="won-grant" />
+        <Field type="select" label="Fund *" name="fund" options={enumFunds.array.map(v => ({ value: String(v.id), label: v.value }))} prefix="won-grant" />
         <Field type="textarea" label="Terms & Deliverables" name="terms" prefix="won-grant" />
         <Field type="textarea" label="Restriction Guidelines" name="restrictions" prefix="won-grant" />
         <Field type="textarea" label="Tranche Schedule" name="trancheSchedule" prefix="won-grant" />

@@ -1,4 +1,4 @@
-// web/src/finances/financeForms.route.tsx
+// web/src/forms/forms.route.tsx
 
 import { Hono } from 'hono'
 import { css, Style } from 'hono/css'
@@ -7,7 +7,8 @@ import { validator } from '@hono-api/be'
 import { mdStyle } from '@src/md/mdStyle'
 import { authRoute } from '@src/auth/authRoute'
 import { onPageTabChange } from '@hono-directives'
-import { IncomeForms } from '@src/finances/IncomeForms'
+import { IncomeForms } from '@src/forms/IncomeForms'
+import { ExpenseForms } from '@src/forms/ExpenseForms'
 import { enumFormPages } from '@src/enums/formPages.enum'
 import { subPageHeroStyle } from '@src/lib/subPageHeroStyle'
 import { formPagesValidator } from '@src/validators/formPages.validator'
@@ -27,7 +28,8 @@ export default new Hono()
       const pages: PageTabsParameters['pages'] = enumFormPages.array.map(v => {
         switch(v.id) {
           case 'income': return { ...v, content: <IncomeForms /> }
-          default: return { ...v, content: <></> }
+          case 'expenses': return { ...v, content: <ExpenseForms /> }
+          case 'value': return { ...v, content: <div /> }
         }
       })
 
@@ -49,7 +51,7 @@ export default new Hono()
             </div>
 
             <div class="page-content">
-              <PageTabs name="finance-forms" page={variant as string} loader={<Loading />} pages={pages} />
+              <PageTabs variant="underline" name="finance-forms" page={variant as string} loader={<Loading />} pages={pages} />
             </div>
           </div>
         </>
@@ -60,10 +62,29 @@ export default new Hono()
 export const style = css`
   .forms {
 
+    .form-card {
+      width: 96%;
+      max-width: 96%;
+      margin: var(--space-lite) auto;
+    }
+
+    hr {
+      margin: var(--space) 0;
+    }
+
+    .tabs__content.tabs__active {
+      border: 1px solid rgba(6, 27, 14, 0.1);
+      border-radius: var(--radius);
+
+      .accordion-item:last-child {
+        margin-bottom: 0;
+      }
+    }
+
     /** all accordions */
     .tabs__contents {
       min-height: 70vh;
-      max-width: 54rem;
+      max-width: 69rem;
       margin: var(--space-lite) auto;
 
       .loading {

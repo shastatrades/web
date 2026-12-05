@@ -61,7 +61,7 @@ export const honoToastStyle = css`
         margin-bottom: var(--space-lite); /** don't use a gap or else when a toast is shrunk down on close it'll still create extra space before being removed from the DOM */
         overflow: hidden;
         padding: var(--space-lite);
-        border-radius: calc(var(--radius) * 2);
+        border-radius: var(--radius);
         display: flex;
         align-items: center;
         color: var(--popover-foreground);

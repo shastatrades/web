@@ -1,12 +1,12 @@
 // web/npm/hono-tabs/PageTabs.tsx
 
-import { Tabs } from './tabs'
 import type { FC, Child } from 'hono/jsx'
+import { Tabs, type TabsVariant } from './tabs'
 
 
-export const PageTabs = (({ page, loader, pages, name }) => {
+export const PageTabs = (({ page, loader, pages, name, variant }) => {
   return <>
-    <Tabs variant="underline" align="center" name={name} tabs={
+    <Tabs variant={variant} align="center" name={name} tabs={
       pages.map(p => ({
         id: p.id,
         label: p.label,
@@ -19,7 +19,7 @@ export const PageTabs = (({ page, loader, pages, name }) => {
       }))
     } />
   </>
-}) satisfies FC<{ page: string, loader: Child, name: string, pages: { id: string, label: string, content: Child }[] }>
+}) satisfies FC<{ page: string, loader: Child, name: string, pages: { id: string, label: string, content: Child }[], variant?: TabsVariant }>
 
 
 export type PageTabsParameters = Parameters<typeof PageTabs>[0]

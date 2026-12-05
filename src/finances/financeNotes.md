@@ -668,74 +668,74 @@
 <!--{"accordionStart":true}-->
 ## What is the relationship between Ledger Account, Bank Account and Fund?
 <!--{"accordionBody":true}-->
-| Ledger account | Type | Bank account | Fund(s) served | Notes |
+| Ledger account | Notes | Type | Bank account | Fund(s) served |
 |---|---|---|---|---|
 | **Directly Fund Aligned** | | | | |
-| 3010 · General Operating | Net Asset | Checking | General Operating | Board can spend on mission freely freely |
-| 3020 · Operating Reserve | Net Asset | Savings | Operating Reserve | Cash set aside to cover 3 months of operating expenses |
-| 3030 · Capital & Equipment | Net Asset | Checking | Capital & Equipment | Cash set aside to **buy or replace assets** (e.g., trucks, tools, computers) |
-| 3110 · Workforce Development | Net Asset | Checking | Workforce Development | Restricted |
-| 3120 · Opportunity Youth | Net Asset | Checking | Opportunity Youth | Restricted |
-| 3130 · Apprenticeship Training | Net Asset | Checking | Apprenticeship Training | Restricted |
-| 3140 · Mentor Development | Net Asset | Checking | Mentor Development | Restricted |
-| 3150 · Low & Moderate Income | Net Asset | Checking | Low & Moderate Income | Restricted |
-| 3160 · Elderly Assistance | Net Asset | Checking | Elderly Assistance | Restricted |
-| 3170 · Community Repair | Net Asset | Checking | Community Repair | Restricted |
-| 3180 · Wildfire Repair | Net Asset | Checking | Wildfire Repair | Restricted |
+| 3010 · General Operating | Holds unrestricted money the board can spend on the mission at its discretion. | Net Asset | Checking | General Operating |
+| 3020 · Operating Reserve | Holds board-designated cash equal to 3 months of operating expenses so a lost grant or slow quarter never forces layoffs. | Net Asset | Savings | Operating Reserve |
+| 3030 · Capital & Equipment | Holds board-designated cash to buy or replace long-lived assets (e.g., trucks, tools, computers). | Net Asset | Checking | Capital & Equipment |
+| 3110 · Workforce Development | Holds donor-restricted money to recruit, train, and pay skilled tradespeople. | Net Asset | Checking | Workforce Development |
+| 3120 · Opportunity Youth | Holds donor-restricted money for young adults (age 16–24) who are not in school and not working. | Net Asset | Checking | Opportunity Youth |
+| 3130 · Apprenticeship Training | Holds donor-restricted money for structured training costs like study guides, safety certifications, and exam prep. | Net Asset | Checking | Apprenticeship Training |
+| 3140 · Mentor Development | Holds donor-restricted money to recruit, train, and compensate the experienced tradespeople who mentor apprentices. | Net Asset | Checking | Mentor Development |
+| 3150 · Low & Moderate Income | Holds donor-restricted money to subsidize repairs for households that cannot afford market rates. | Net Asset | Checking | Low & Moderate Income |
+| 3160 · Elderly Assistance | Holds donor-restricted money to serve seniors on fixed incomes before their home repairs become hazards. | Net Asset | Checking | Elderly Assistance |
+| 3170 · Community Repair | Holds donor-restricted money to deliver affordable trade services across Siskiyou County. | Net Asset | Checking | Community Repair |
+| 3180 · Wildfire Repair | Holds donor-restricted money to harden homes against wildfire (e.g., dry wood roofs, bad siding, defensible space). | Net Asset | Checking | Wildfire Repair |
 | **Asset** | | | | |
-| 1010 · Checking | Asset | Checking | Any fund | 10 of 11 funds commingle cash here |
-| 1020 · Savings | Asset | Savings | Operating Reserve | Holds the reserve |
-| 1030 · Investments, Brokerage | Asset | — | Any fund (per donor) | The brokerage account holds the securities; the donor's intent decides which fund (General Operating, Wildfire Repair, etc.) those securities belong to, and that fund label follows the money even after the securities are sold and converted to cash. |
-| 1100 · Pledges Receivable | Asset | — | Any fund | Promised but not received |
-| 1110 · Grants Receivable | Asset | — | Restricted funds, General Operating | Awarded but not disbursed |
-| 1200 · Resale Material Inventory | Asset | — | Any fund | Holds the value of goods that we **intends to sell**, not use. When we sell an item, its cost **leaves** 1200 and becomes **cost of goods sold** — an expense on our income statement. Only when the goods are held primarily for sale. |
-| 1500 · Vehicles | Asset | — | Capital & Equipment, Community Repair | This account the account stores the original price we paid (or the fair market value on the day we received a donated vehicle). The only two events that touch 1500 are **buying** (debit up) and **disposing** (credit down). |
-| 1510 · Vehicles Accumulated Depreciation | Contra-asset | — | Capital & Equipment, Community Repair | Keeping 1500 at cost and putting the wear in 1510 preserves the original cost in 1500 and the total wear in 1510 |
-| 1600 · Equipment, Tools & Laptops | Asset | — | Workforce Development, Apprenticeship Training, General Operating | Cost |
-| 1610 · Accumulated depreciation — equipment | Contra-asset | — | Same fund as the item | Reduces 1600 |
-| 1700 · Intangible assets — software, licenses | Asset | — | General Operating, Apprenticeship Training | Cost |
-| 1800 · Land & Building | Asset | — | Capital & Equipment | Cost; land never depreciates |
-| 1810 · Accumulated depreciation — building | Contra-asset | — | Capital & Equipment | Reduces 1800 |
+| 1010 · Checking | Holds the cash we use for day-to-day operations. | Asset | Checking | Any fund |
+| 1020 · Savings | Holds the board-designated Operating Reserve cash. | Asset | Savings | Operating Reserve |
+| 1030 · Investments, Brokerage | Holds the value of donated securities until sold, with the donor's fund label following the money even after conversion to cash. | Asset | — | Any fund (per donor) |
+| 1100 · Pledges Receivable | Holds the value of unconditional promises to give that we have not yet collected. | Asset | — | Any fund |
+| 1110 · Grants Receivable | Holds the value of grants that have been awarded but not yet disbursed. | Asset | — | Restricted funds, General Operating |
+| 1200 · Resale Material Inventory | Holds the value of goods we intend to sell rather than use, tracked here until a sale converts them to cost of goods sold. | Asset | — | Any fund |
+| 1500 · Vehicles | Holds the original cost of every vehicle we own (or the FMV of donated ones), moving only on purchase or disposal. | Asset | — | Capital & Equipment, Community Repair |
+| 1510 · Vehicles Accumulated Depreciation | Holds the total wear on every vehicle we own, reducing the book value of 1500 without changing its original cost. | Contra-asset | — | Capital & Equipment, Community Repair |
+| 1600 · Equipment, Tools & Laptops | Holds the original cost of durable equipment, tools, and laptops we own. | Asset | — | Workforce Development, Apprenticeship Training, General Operating |
+| 1610 · Accumulated depreciation — equipment | Holds the total wear on equipment we own, reducing the book value of 1600. | Contra-asset | — | Same fund as the item |
+| 1700 · Intangible assets — software, licenses | Holds the original cost of software licenses and other intangible assets we own. | Asset | — | General Operating, Apprenticeship Training |
+| 1800 · Land & Building | Holds the original cost of land and buildings we own, with land never depreciated. | Asset | — | Capital & Equipment |
+| 1810 · Accumulated depreciation — building | Holds the total wear on the building portion of 1800, since land never depreciates. | Contra-asset | — | Capital & Equipment |
 | **Liability** | | | | |
-| 2010 · Accounts Payable | Liability | — | Any fund | Vendors we owe |
-| 2020 · Credit Card Payable | Liability | — | Any fund | Card issuer — not a vendor |
-| 2100 · Accrued payroll | Liability | — | Any fund with wages | Wages earned, not yet paid |
-| 2110 · Federal payroll taxes payable | Liability | — | Any fund with wages | 941/940 portion |
-| 2120 · CA payroll taxes payable (EDD) | Liability | — | Any fund with wages | DE 9 portion |
-| 2200 · Refundable advances / deferred revenue | Liability | — | Any restricted fund | Grant conditions unmet |
-| 2300 · Sales tax payable | Liability | — | General Operating | Only if CDTFA applies |
-| 2700 · Mortgage Payable | Liability | — | Capital & Equipment | Long-term debt |
+| 2010 · Accounts Payable | Holds the value of bills we owe to vendors for goods or services already received. | Liability | — | Any fund |
+| 2020 · Credit Card Payable | Holds the value we owe to the card issuer for charges made on our credit cards (not a vendor payable). | Liability | — | Any fund |
+| 2100 · Accrued payroll | Holds wages employees have earned but that we have not yet paid. | Liability | — | Any fund with wages |
+| 2110 · Federal payroll taxes payable | Holds federal payroll taxes (941/940 portion) withheld or owed but not yet remitted to the IRS. | Liability | — | Any fund with wages |
+| 2120 · CA payroll taxes payable (EDD) | Holds California payroll taxes (DE 9 portion) owed but not yet remitted to the EDD. | Liability | — | Any fund with wages |
+| 2200 · Refundable advances / deferred revenue | Holds grant money we may have to return because the conditions for earning it have not yet been met. | Liability | — | Any restricted fund |
+| 2300 · Sales tax payable | Holds sales tax we have collected or owe but not yet remitted to the CDTFA (only if CDTFA applies). | Liability | — | General Operating |
+| 2700 · Mortgage Payable | Holds the long-term debt we owe on the mortgage secured by our land and building. | Liability | — | Capital & Equipment |
 | **Revenue** | | | | |
-| 4010 · Individual Donations | Revenue | — | Any fund (per donor designation) | |
-| 4020 · Corporate donations | Revenue | — | Any fund | |
-| 4030 · Foundation grants | Revenue | — | Restricted funds, General Operating | |
-| 4040 · Government grants | Revenue | — | Opportunity Youth, Workforce Development, Wildfire Repair | COYA, state, federal |
-| 4050 · In-kind Donations, Goods | Revenue | — | Any fund | Paired with asset or expense |
-| 4060 · In-kind Donations, Services | Revenue | — | Any fund | Paired with expense |
-| 4070 · In-kind Donations — facilities use | Revenue | — | Any fund | Paired with rent expense |
-| 4100 · Service fee revenue — full rate | Revenue | — | Community Repair, General Operating | Betty, Sarah, Jake at full rate |
-| 4110 · Program service revenue — subsidized | Revenue | — | Low & Moderate Income, Elderly Assistance, Community Repair | Discounted portion |
-| 4200 · Investment income | Revenue | — | General Operating or donor-restricted fund | Interest, dividends |
-| 4300 · Gain on sale of donated assets | Revenue | — | Fund that held the asset | |
+| 4010 · Individual Donations | Holds gifts of cash from individual people, with the donor's chosen fund following the money. | Revenue | — | Any fund (per donor designation) |
+| 4020 · Corporate donations | Holds gifts of cash from businesses and corporations. | Revenue | — | Any fund |
+| 4030 · Foundation grants | Holds cash received from charitable foundations for a specified or general purpose. | Revenue | — | Restricted funds, General Operating |
+| 4040 · Government grants | Holds cash received from government agencies such as COYA, state, and federal programs. | Revenue | — | Opportunity Youth, Workforce Development, Wildfire Repair |
+| 4050 · In-kind Donations, Goods | Holds the fair market value of donated physical goods, always paired with an asset or expense line. | Revenue | — | Any fund |
+| 4060 · In-kind Donations, Services | Holds the fair market value of donated specialized services, always paired with an expense line. | Revenue | — | Any fund |
+| 4070 · In-kind Donations — facilities use | Holds the fair market value of donated space we occupy but do not own, always paired with rent expense. | Revenue | — | Any fund |
+| 4100 · Service fee revenue — full rate | Holds fees charged at our standard discounted rate for jobs like Betty, Sarah, and Jake's. | Revenue | — | Community Repair, General Operating |
+| 4110 · Program service revenue — subsidized | Holds fees charged below our standard rate, where a restricted fund covers the gap. | Revenue | — | Low & Moderate Income, Elderly Assistance, Community Repair |
+| 4200 · Investment income | Holds interest and dividends earned on cash and securities we hold. | Revenue | — | General Operating or donor-restricted fund |
+| 4300 · Gain on sale of donated assets | Holds the excess of sale proceeds over book value when we sell a donated asset for more than it is carried on our books. | Revenue | — | Fund that held the asset |
 | **Expense** | | | | |
-| 5010 · Apprentice wages | Expense | — | Workforce Development, Opportunity Youth, Apprenticeship Training | |
-| 5020 · Mentor wages | Expense | — | Mentor Development, Workforce Development | |
-| 5030 · Administrative Salaries | Expense | — | General Operating | ED, CTO, bookkeeper |
-| 5100 · Payroll taxes & benefits | Expense | — | Any fund with wages | |
-| 5200 · Program Materials & Supplies | Expense | — | Elderly Assistance, Community Repair, Wildfire Repair, Low & Moderate Income | Materials that go **into the client's home** and become part of the finished job (e.g., lumber, shingles, siding, paint, caulk, fasteners, pipe, wire, flooring, drywall, insulation) |
-| 5210 · Tools & Consumables | Expense | — | Workforce Development, Apprenticeship Training | Supplies our **crew uses to do the work**, not part of the finished job (e.g., hand tools, power tools under threshold, drill bits, saw blades, gloves, safety glasses, hard hats, harnesses, tape measures, brooms) |
-| 5300 · Rent | Expense | — | General Operating (office), Apprenticeship Training (training bay) | Includes in-kind facilities |
-| 5310 · Utilities | Expense | — | General Operating | |
-| 5320 · Insurance | Expense | — | General Operating | |
-| 5400 · Professional Fees | Expense | — | General Operating, Mentor Development | The account captures services purchased from outside professionals — people who are not our employees (e.g., Legal, accounting, consulting) |
-| 5500 · Software & subscriptions | Expense | — | General Operating, Apprenticeship Training | |
-| 5600 · Vehicle operating | Expense | — | Capital & Equipment, Community Repair | Fuel, maintenance |
-| 5700 · Depreciation Expense | Expense | — | Capital & Equipment, General Operating (allocated) | Noncash |
-| 5800 · Event & fundraising costs | Expense | — | General Operating | |
-| 5810 · Donor communications | Expense | — | General Operating | |
-| 5900 · Bank & processing fees | Expense | — | General Operating | |
-| 5950 · Loss on disposal of donated assets | Expense | — | Fund that held the asset | Triggers Form 8282 check |
-| 5990 · Miscellaneous | Expense | — | Any fund (use sparingly) | |
+| 5010 · Apprentice wages | Holds the wages we pay to apprentices for their work and training hours. | Expense | — | Workforce Development, Opportunity Youth, Apprenticeship Training |
+| 5020 · Mentor wages | Holds the wages we pay to experienced tradespeople who mentor apprentices. | Expense | — | Mentor Development, Workforce Development |
+| 5030 · Administrative Salaries | Holds the salaries we pay to administrative staff like the ED, CTO, and bookkeeper. | Expense | — | General Operating |
+| 5100 · Payroll taxes & benefits | Holds the employer-side payroll taxes and benefits costs for our employees. | Expense | — | Any fund with wages |
+| 5200 · Program Materials & Supplies | Holds the cost of materials that go **into the client's home** and become part of the finished job (e.g., lumber, shingles, siding, paint, caulk, fasteners, pipe, wire, flooring, drywall, insulation). | Expense | — | Elderly Assistance, Community Repair, Wildfire Repair, Low & Moderate Income |
+| 5210 · Tools & Consumables | Holds the cost of supplies our **crew uses to do the work** but that do not become part of the finished job (e.g., hand tools, power tools under threshold, drill bits, saw blades, gloves, safety glasses, hard hats, harnesses, tape measures, brooms). | Expense | — | Workforce Development, Apprenticeship Training |
+| 5300 · Rent | Holds the cost of renting space for our office and training bay, including in-kind donated space. | Expense | — | General Operating (office), Apprenticeship Training (training bay) |
+| 5310 · Utilities | Holds the cost of electricity, water, gas, and internet for our facilities. | Expense | — | General Operating |
+| 5320 · Insurance | Holds the cost of insurance premiums covering our operations, vehicles, and liability. | Expense | — | General Operating |
+| 5400 · Professional Fees | Holds the cost of services purchased from outside professionals who are not our employees (e.g., legal, accounting, consulting). | Expense | — | General Operating, Mentor Development |
+| 5500 · Software & subscriptions | Holds the cost of software licenses and subscription services we use to operate. | Expense | — | General Operating, Apprenticeship Training |
+| 5600 · Vehicle operating | Holds the cost of fuel, maintenance, and repairs for our vehicles. | Expense | — | Capital & Equipment, Community Repair |
+| 5700 · Depreciation Expense | Holds the monthly portion of an asset's cost allocated as expense over its useful life (noncash). | Expense | — | Capital & Equipment, General Operating (allocated) |
+| 5800 · Event & fundraising costs | Holds the cost of hosting events and running fundraising campaigns. | Expense | — | General Operating |
+| 5810 · Donor communications | Holds the cost of communicating with donors through emails, thank-you cards, and mailings. | Expense | — | General Operating |
+| 5900 · Bank & processing fees | Holds the fees charged by banks and payment processors for handling our transactions. | Expense | — | General Operating |
+| 5950 · Loss on disposal of donated assets | Holds the loss when we dispose of a donated asset for less than its book value, triggering a Form 8282 check when applicable. | Expense | — | Fund that held the asset |
+| 5990 · Miscellaneous | Holds small, infrequent expenses that do not fit any other expense account. | Expense | — | Any fund (use sparingly) |
 <!--{"accordionEnd":true}-->
 
 
