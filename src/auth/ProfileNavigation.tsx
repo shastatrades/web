@@ -34,6 +34,7 @@ export default (() => {
         <a {...authDataset.attr('true')} href={rpc.inbox[':variant?'].$url({ param: { variant: 'objective-activity' }}).href} class="item anchor">Inbox</a>
         <a {...authDataset.attr('true')} href={rpc['finance-notes'].$url().href} class="item anchor">Finance Notes</a>
         <a {...authDataset.attr('true')} href={rpc.forms[':variant?'].$url({ param: { variant: enumFormPages.ids[0] } }).href} class="item anchor">Forms</a>
+        <a {...authDataset.attr('true')} href={rpc.visualizations.$url().href} class="item anchor">Visualizations</a>
         <a {...authDataset.attr('true')} href={rpc['edit-profile'].$url().href} class="item anchor">Edit Your Profile</a>
         <a {...authDataset.attr('true')} href={rpc['sign-out'].$url().href} class="item anchor">Sign Out</a>
       </div>

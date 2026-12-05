@@ -23,7 +23,7 @@ export default new Hono()
 
     return c.render(
       <>
-        <title>Shasta Trades · Profile</title>
+        <title>Shasta Trades · Edit Your Profile</title>
         <Style>{subPageHeroStyle}</Style>
         <Style>{style}</Style>
 

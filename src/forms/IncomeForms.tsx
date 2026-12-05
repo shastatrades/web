@@ -22,8 +22,8 @@ export const IncomeForms = (() => {
   return <>
     <div data-directive={bindAccordionItems()}>
       <Accordion items={[
-        metDonor(),
-        donationReceived(),
+        aiMetDonor(),
+        aiDonationReceived(),
       ]} />
 
       <hr />
@@ -46,7 +46,7 @@ export const IncomeForms = (() => {
 }) satisfies FC
 
 
-function metDonor(): AccordionItem {
+function aiMetDonor(): AccordionItem {
   return {
     header: <>
       <div class="with-icon">
@@ -78,7 +78,7 @@ function metDonor(): AccordionItem {
 }
 
 
-function donationReceived(): AccordionItem {
+function aiDonationReceived(): AccordionItem {
   return {
     header: <>
       <div class="with-icon">

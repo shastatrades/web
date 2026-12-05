@@ -33,6 +33,7 @@ import financeNotes from '@src/finances/financeNotes.route'
 import objectiveActivity from '@src/api/objectiveActivity.api'
 import objectiveCommentApi from '@src/api/objectiveComment.api'
 import transparencyRoute from '@src/transparency/transparency.route'
+import visualizationsRoute from '@src/visualizations/visualizations.route'
 
 const app = new Hono()
   .use(renderer)
@@ -62,6 +63,7 @@ const app = new Hono()
   .route('/edit-profile', editProfileRoute)
   .route('/transparency', transparencyRoute)
   .route('/api/transparency', transparencyApi)
+  .route('/visualizations', visualizationsRoute)
   .route('/api/join-leadership', joinLeadership)
   .route('/api/join-newsletter', joinNewsletter)
   .route('/api/service-request', serviceRequest)

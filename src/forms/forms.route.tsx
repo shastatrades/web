@@ -7,6 +7,7 @@ import { validator } from '@hono-api/be'
 import { mdStyle } from '@src/md/mdStyle'
 import { authRoute } from '@src/auth/authRoute'
 import { onPageTabChange } from '@hono-directives'
+import { ValueForms } from '@src/forms/ValueForms'
 import { IncomeForms } from '@src/forms/IncomeForms'
 import { ExpenseForms } from '@src/forms/ExpenseForms'
 import { enumFormPages } from '@src/enums/formPages.enum'
@@ -29,7 +30,7 @@ export default new Hono()
         switch(v.id) {
           case 'income': return { ...v, content: <IncomeForms /> }
           case 'expenses': return { ...v, content: <ExpenseForms /> }
-          case 'value': return { ...v, content: <div /> }
+          case 'value': return { ...v, content: <ValueForms /> }
         }
       })
 
@@ -46,12 +47,12 @@ export default new Hono()
               <div class="bg"></div>
               <div class="header">
                 <h1>Forms</h1>
-                <div class="sub-title">Help us track what's happening</div>
+                <div class="sub-title">Inputs to help us track what's happening</div>
               </div>
             </div>
 
             <div class="page-content">
-              <PageTabs variant="underline" name="finance-forms" page={variant as string} loader={<Loading />} pages={pages} />
+              <PageTabs variant="underline" name="forms" page={variant as string} loader={<Loading />} pages={pages} />
             </div>
           </div>
         </>

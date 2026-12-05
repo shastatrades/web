@@ -19,7 +19,10 @@ export const ExpenseForms = (() => {
   return <>
     <div data-directive={bindAddReceipt()}>
       <div data-directive={bindAccordionItems()}>
-        <Accordion items={[ addVendor(), addReceipt() ]} />
+        <Accordion items={[
+          aiAddVendor(),
+          aiAddReceipt(),
+        ]} />
       </div>
 
       <ModalReceiptItem />
@@ -32,7 +35,7 @@ export const ExpenseForms = (() => {
 }) satisfies FC
 
 
-function addVendor(): AccordionItem {
+function aiAddVendor(): AccordionItem {
   return {
     header: <>
       <div class="with-icon">
@@ -55,7 +58,7 @@ function addVendor(): AccordionItem {
 }
 
 
-function addReceipt(): AccordionItem {
+function aiAddReceipt(): AccordionItem {
   return {
     namespace: 'add-receipt',
     header: <>
