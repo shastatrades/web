@@ -70,7 +70,7 @@ const ServiceRequest: FC = () => {
           <div class="inputs">
             <div class="title">Hire Trade Professionals</div>
             <form data-directive={onServiceRequestSubmit()} class="bg-pattern">
-              <div class="two">
+              <div class="even">
                 <Field name="firstName" placeholder="First Name" type="text" prefix={id}/>
                 <Field name="lastName" placeholder="Last Name" type="text" prefix={id} />
               </div>
@@ -118,7 +118,7 @@ const JoinLeadership: FC = () => {
           <div class="inputs">
             <div class="title">Join Leadership Team</div>
             <form data-directive={onJoinLeadershipSubmit()} class="bg-pattern">
-              <div class="two">
+              <div class="even">
                 <Field name="firstName" placeholder="First Name" type="text" prefix={id} />
                 <Field name="lastName" placeholder="Last Name" type="text" prefix={id} />
               </div>
@@ -168,7 +168,7 @@ const JoinNewsletter: FC = () => {
           <div class="inputs">
             <div class="title">Join Newsletter</div>
             <form data-directive={onJoinNewsletterSubmit()} class="bg-pattern">
-              <div class="two">
+              <div class="even">
                 <Field name="firstName" placeholder="First Name" type="text" prefix={id} />
                 <Field name="lastName" placeholder="Last Name" type="text" prefix={id} />
               </div>
@@ -217,7 +217,7 @@ const ContactUs: FC = () => {
           <div class="inputs">
             <div class="title">Contact Us</div>
             <form data-directive={onContactUsSubmit()} class="bg-pattern">
-              <div class="two">
+              <div class="even">
                 <Field name="firstName" placeholder="First Name" type="text" prefix={id} />
                 <Field name="lastName" placeholder="Last Name" type="text" prefix={id} />
               </div>

@@ -102,7 +102,6 @@ class Tabs {
 
       this.setActive(index)
     })
-
   }
 
 

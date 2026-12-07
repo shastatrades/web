@@ -12,6 +12,7 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
   const errorElement = <div id={errorID} data-field={props.name} role="status" aria-live="polite" class="error-message" />
 
   switch (props.type) {
+    case 'tel':
     case 'text':
     case 'file':
     case 'email':
@@ -155,7 +156,7 @@ type FieldPropsValue = {
 
 
 type FieldPropsSimple = FieldPropsBase & FieldPropsValue & {
-  type: 'text' | 'email' | 'password' | 'number' | 'textarea' | 'file'
+  type: 'tel' | 'text' | 'email' | 'password' | 'number' | 'textarea' | 'file'
 }
 
 

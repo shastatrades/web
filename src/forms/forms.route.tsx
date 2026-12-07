@@ -94,20 +94,24 @@ export const style = css`
       }
     }
 
-    .accordion-title {
-      .with-icon {
-        display: flex;
-        align-items: center;
-        gap: calc(var(--space-lite) / 1.5);
+    .accordion-header {
+      padding: 0.6rem;
 
-        .icon {
-          height: 2.4rem;
-          width: 2.4rem;
+      .accordion-title {
+        .with-icon {
+          display: flex;
+          align-items: center;
+          gap: calc(var(--space-lite) / 1.5);
 
-          svg {
-            width: 100%;
-            height: 100%;
-            color: var(--primary);
+          .icon {
+            height: 2.4rem;
+            width: 2.4rem;
+
+            svg {
+              width: 100%;
+              height: 100%;
+              color: var(--primary);
+            }
           }
         }
       }

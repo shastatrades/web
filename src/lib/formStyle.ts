@@ -11,6 +11,7 @@ export const formStyle = css`
 
         select,
         textarea,
+        input[type="tel"],
         input[type="text"],
         input[type="file"],
         input[type="email"],
@@ -46,6 +47,7 @@ export const formStyle = css`
 
         select,
         textarea,
+        input[type="tel"],
         input[type="text"],
         input[type="file"],
         input[type="email"],
@@ -74,12 +76,12 @@ export const formStyle = css`
       }
     }
 
-    .two {
+    .even {
       display: flex;
       gap: var(--space-lite);
 
-      input {
-        width: 50%;
+      > * {
+        flex: 1;
       }
     }
 
@@ -103,6 +105,7 @@ export const formStyle = css`
 
       select,
       textarea,
+      input[type="tel"],
       input[type="text"],
       input[type="file"],
       input[type="email"],

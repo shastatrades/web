@@ -81,11 +81,11 @@ function aiAddReceipt(): AccordionItem {
         <Field type="datetime-local" label="Paid Date & Time *" name="datePaid" prefix="add-receipt" now={true} />
         <Field type="file" label="Receipt Upload" name="receipt" prefix="add-receipt" />
 
-        <h3 id="receipt-items-label" class="hidden">Receipt Items</h3>
+        <div id="receipt-items-label" class="hidden">Receipt Items</div>
 
         <ol id="rcpts" class="hidden" aria-labelledby="receipt-items-label"></ol>
 
-        <div class="footer-buttons">
+        <div class="even">
           <button data-create-receipt-item-btn class="orange" type="button">Add Receipt Item</button>
           <button type="submit" class="primary">Add Receipt</button>
         </div>
@@ -208,19 +208,11 @@ export const style = css`
     margin-bottom: var(--space);
   }
 
-  #modal-receipt-item {
-    form {
-      padding: var(--space-lite);
-    }
-  }
-
   #receipt-items-label {
     margin-bottom: 0.54rem;
   }
 
-  .footer-buttons {
-    display: flex;
-    gap: var(--space);
+  .even {
     margin-top: var(--space);
   }
 

@@ -1,22 +1,42 @@
 // web/src/forms/ValueForms.tsx
 
-import { Field } from '@hono-form'
 import type { FC } from 'hono/jsx'
+import svgClose from '@src/svg/close.html?raw'
 import svgCheck from '@src/svg/check.html?raw'
 import svgPerson from '@src/svg/person.html?raw'
-import { bindAccordionItems } from '@hono-directives'
+import { Field, type FieldOption } from '@hono-form'
 import svgBriefcase from '@src/svg/briefcase.html?raw'
 import { Accordion, AccordionItem } from '@hono-accordion'
+import { enumStaffPositions } from '@src/enums/staffPositions.enum'
+import { bindAccordionItems, onModalToggle } from '@hono-directives'
 
 
 export const ValueForms = (() => {
+  const optionsPeople = [
+    { value: '', label: '--- Please Select ---' },
+    ...[
+      { value: '1', label: 'Christopher Carrington' },
+      { value: '2', label: 'Megha Carrington' },
+      { value: '3', label: 'Cindi Joy Staller' },
+    ]
+  ]
+
+  const optionsStaffPositions = [
+    { value: '', label: '--- Please Select ---' },
+    ...enumStaffPositions.array.map(v => ({ value: String(v.id), label: v.value }))
+  ]
+
   return <>
-    <div data-directive={bindAccordionItems()}>
-      <Accordion items={[
-        aiAddEmployeeBoard(),
-        aiAddPosition(),
-        aiAddValue(),
-      ]} />
+    <div class="value-forms">
+      <div data-directive={bindAccordionItems()}>
+        <Accordion items={[
+          aiAddEmployeeBoard(),
+          aiAddPosition({ optionsPeople, optionsStaffPositions }),
+          aiAddValue(optionsPeople),
+        ]} />
+      </div>
+
+      <ModalAddPosition optionsStaffPositions={optionsStaffPositions} />
     </div>
   </>
 }) satisfies FC
@@ -38,15 +58,68 @@ function aiAddEmployeeBoard(): AccordionItem {
           <span>Add Employee / Board Member</span>
         </div>
 
-        <Field type="text" label="Name *" name="name" prefix="add-employee-board" />
-        <button type="submit" class="primary">Add Employee / Board Member</button>
+        <div class="even">
+          <Field name="firstName" label="First Name *" type="text" prefix="add-employee-board"/>
+          <Field name="lastName" label="Last Name *" type="text" prefix="add-employee-board" />
+        </div>
+
+        <Field name="email" label="Email *" type="email" prefix="add-employee-board" />
+
+        <Field name="phone" label="Phone Number *" type="tel" attrs={{ autocomplete: 'tel' }} prefix="add-employee-board" />
+
+        <div class="even">
+          <button data-directive={onModalToggle('modal-add-position')} type="button" class="orange">Add Position</button>
+          <button type="submit" class="primary">Add Employee / Board Member</button>
+        </div>
       </form>
     </>
   }
 }
 
 
-function aiAddPosition(): AccordionItem {
+const ModalAddPosition = (({ optionsStaffPositions }) => {
+  return <>
+    <div id="modal-add-position" aria-labelledby="modal-add-position-title" class="modal-wrapper modal-hidden" role="dialog" aria-modal="true">
+      <button data-directive={onModalToggle('modal-add-position')} class="backdrop" type="button" />
+
+      <div class="modal">
+        <div class="header">
+          <span id="modal-add-position-title">Add Position</span>
+          <button
+            class="close"
+            type="button"
+            data-directive={onModalToggle('modal-add-position')}
+            dangerouslySetInnerHTML={{ __html: svgClose }} />
+        </div>
+
+        <div class="scroll">
+          <form class="bg-white">
+
+            <Field
+              type="select"
+              prefix="modal-add-position"
+              name="positionId"
+              label="Position *"
+              options={optionsStaffPositions}
+            />
+
+            <Field type="number" name="rate" prefix="modal-add-position" label="Hourly Rate ($ USD) *" placeholder="16.90" attrs={{ step: 'any', inputmode: 'decimal' }} />
+
+            <div class="note blue">
+              <span class="ic" aria-hidden="true">i</span>
+              <span>Staff is hourly. Board members are volunteer.</span>
+            </div>
+
+            <button type="submit" class="primary wide">Add Position</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </>
+}) satisfies FC<{ optionsStaffPositions: FieldOption[] }>
+
+
+function aiAddPosition({ optionsPeople, optionsStaffPositions }: {optionsPeople: FieldOption[], optionsStaffPositions: FieldOption[]}): AccordionItem {
   return {
     namespace: 'add-position',
     header: <>
@@ -62,7 +135,29 @@ function aiAddPosition(): AccordionItem {
           <span>Add Position</span>
         </div>
 
-        <Field type="text" label="Name *" name="name" prefix="add-position" />
+        <Field
+          type="select"
+          name="personId"
+          prefix="add-position"
+          label="Person *"
+          options={optionsPeople}
+        />
+
+        <Field
+          type="select"
+          prefix="add-position"
+          name="positionId"
+          label="Position *"
+          options={optionsStaffPositions}
+        />
+
+        <Field type="number" name="rate" prefix="add-position" label="Hourly Rate ($ USD) *" placeholder="16.90" attrs={{ step: 'any', inputmode: 'decimal' }} />
+
+        <div class="note blue">
+          <span class="ic" aria-hidden="true">i</span>
+          <span>Staff is hourly. Board members are volunteer.</span>
+        </div>
+
         <button type="submit" class="primary">Add Position</button>
       </form>
     </>
@@ -70,7 +165,7 @@ function aiAddPosition(): AccordionItem {
 }
 
 
-function aiAddValue(): AccordionItem {
+function aiAddValue(optionsPeople: FieldOption[]): AccordionItem {
   return {
     namespace: 'add-value',
     header: <>
@@ -86,7 +181,14 @@ function aiAddValue(): AccordionItem {
           <span>Add Value</span>
         </div>
 
-        <Field type="text" label="Name *" name="name" prefix="add-value" />
+        <Field
+          type="select"
+          name="personId"
+          prefix="aadd-position"
+          label="Person *"
+          options={optionsPeople}
+        />
+
         <button type="submit" class="primary">Add Value</button>
       </form>
     </>

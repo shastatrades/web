@@ -61,7 +61,7 @@ function aiMetDonor(): AccordionItem {
           <span>Met a Donor</span>
         </div>
 
-        <div class="two">
+        <div class="even">
           <Field type="text" label="First Name *" name="firstName" prefix="met-donor" />
           <Field type="text" label="Last Name" name="lastName" prefix="met-donor" />
         </div>

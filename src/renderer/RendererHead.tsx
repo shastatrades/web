@@ -155,7 +155,7 @@ const style = css`
     display: flex;
     align-items: flex-start;
     gap: 0.9rem;
-    margin: 1.2rem 0 0;
+    margin: var(--space-lite) 0;
     padding: 1.1rem 1.3rem;
     font-size: 93%;
     color: var(--note-ink);
@@ -193,7 +193,7 @@ const style = css`
       justify-content: center;
       width: 1.8rem;
       height: 1.8rem;
-      margin-top: 0.1rem;
+      margin-top: 0.45rem;
       border-radius: 50%;
       background: var(--note-icon-bg);
       color: var(--note-icon-ink);
@@ -201,6 +201,10 @@ const style = css`
       font-weight: 700;
       line-height: 1;
     }
+  }
+
+  .modal form {
+    padding: var(--space-lite);
   }
 
   @font-face {

@@ -16,7 +16,7 @@ export default new Hono()
         <form data-directive={onSignUpSubmit()} class="form-card bg-white">
           <div class="title">Create your Shasta Trades account</div>
 
-          <div class="two">
+          <div class="even">
             <Field name="firstName" label="First Name" type="text" prefix="sign-up"/>
             <Field name="lastName" label="Last Name" type="text" prefix="sign-up" />
           </div>

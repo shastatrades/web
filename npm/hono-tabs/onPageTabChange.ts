@@ -46,7 +46,7 @@ export async function onPageTabChange(props: OnPageTabChangeProps) {
 
     container.innerHTML = await response.text()
 
-    runDirectivesOnDemand(props.el)
+    runDirectivesOnDemand(container) // only scan the panel we just replaced
   }
 }
 

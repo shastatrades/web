@@ -45,7 +45,7 @@ export default new Hono()
             <form id={idEditYourProfile().id} class="form-card bg-white">
               <div class="title">Edit Your Profile</div>
 
-              <div class="two">
+              <div class="even">
                 <Field type="text" label="First Name" name="firstName" prefix="profile-update" value={person.firstName} />
                 <Field type="text" label="Last Name" name="lastName" prefix="profile-update" value={person.lastName} />
               </div>

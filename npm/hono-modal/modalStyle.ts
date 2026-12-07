@@ -225,7 +225,7 @@ export const modalStyle = css`
 
     @media (min-height: 721px) {
       .modal {
-        top: var(--space-huge);
+        top: 0;
         border-radius: var(--radius);
         box-shadow: 0 0 10px 0 rgba(0, 0, 0, .1);
         left: 50%;
@@ -233,11 +233,11 @@ export const modalStyle = css`
         bottom: auto;
         width: 100%;
         max-width: 51rem;
-        transform: translateX(-50%) translateY(calc(-100% - 1px)); /* start above the viewport, horizontally centered */
+        transform: translateX(-50%) translateY(calc(-100% - var(--space-huge) - 1px)); /* start above the viewport, horizontally centered */
       }
 
       &:not(.modal-hidden) .modal {
-        transform: translateX(-50%) translateY(0); /* slide down to its final position */
+        transform: translateX(-50%) translateY(var(--space-huge)); /* slide down to its final position */
       }
     }
   }
