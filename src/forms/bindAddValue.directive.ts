@@ -1,0 +1,249 @@
+// web/src/forms/bindAddValue.directive.ts
+
+import { FormUtil } from '@hono-form'
+import { toUSD } from '@src/lib/toUSD'
+import { dom, query } from '@hono-dom'
+import { showToast } from '@hono-toast'
+import { onConfirmEvents, toggleModalDom } from '@hono-modal'
+import { enumStaffPositions } from '@src/enums/staffPositions.enum'
+import { inUpStaffPositionValidator } from '@src/validators/inUpStaffPosition.validator'
+
+
+export default (el: HTMLDivElement) => {
+  new AddValue(el)
+}
+
+
+class AddValue {
+  elPositions = query('#positions').one()
+  modalConfirm = query<HTMLDivElement>('#modal-confirm').one()
+  positionsLabel = query<HTMLDivElement>('#positions-label').one()
+  accordionBody = query<HTMLDivElement>('#accordion-body-add-employee-board').one()
+  inUpPosition: {
+    modal: HTMLDivElement,
+    elForm: HTMLFormElement,
+    modalTitle: HTMLSpanElement,
+    btnSubmit: HTMLButtonElement,
+    editPositonId?: string,
+    deletePositonId?: string,
+    inputRate: HTMLInputElement,
+    selectPositionId: HTMLSelectElement,
+    form: typeof inUpStaffPositionValidator.$typeFormUtil,
+    positions: Map<string, typeof inUpStaffPositionValidator.$typeData>,
+  }
+
+
+  constructor(el: HTMLDivElement) {
+    this.inUpPosition = this.#getInUpPosition(el)
+
+    this.inUpPosition.elForm.addEventListener('submit', e => this.#onSubmitInUpPosition(e))
+
+    this.#bindInsertPositionButtons()
+
+    this.inUpPosition.selectPositionId.addEventListener('change', () => {
+      const position = this.inUpPosition.selectPositionId.value
+        ? enumStaffPositions.get(Number(this.inUpPosition.selectPositionId.value))
+        : undefined
+
+      if (!position) this.inUpPosition.inputRate.disabled = false
+      else {
+        if (!position.supportsHourlyRate) {
+          this.inUpPosition.inputRate.value = '0.00'
+          this.inUpPosition.inputRate.disabled = true
+        } else if (this.inUpPosition.inputRate.value) {
+          this.inUpPosition.inputRate.value = ''
+          this.inUpPosition.inputRate.disabled = false
+        } else {
+          this.inUpPosition.inputRate.disabled = false
+        }
+      }
+
+      this.inUpPosition.inputRate.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+
+    this.#binOnConfirmButtonClicked()
+
+    // Event delegation: item nodes get re-used during edit, so per-button
+    // listeners would either duplicate or capture stale closures. One
+    // listener on the container survives all create/edit/delete operations.
+    this.elPositions.addEventListener('click', e => this.#onPositionsClick(e))
+  }
+
+
+  #getInUpPosition(el: HTMLDivElement) {
+    const modal = query<HTMLDivElement>('#modal-inup-position').root(el).one()
+    const elForm = query<HTMLFormElement>('form').root(modal).one()
+
+    return {
+      modal,
+      elForm,
+      positions: new Map(),
+      form: new FormUtil(elForm, inUpStaffPositionValidator),
+      btnSubmit: query<HTMLButtonElement>('button[type="submit"]').root(modal).one(),
+      modalTitle: query<HTMLSpanElement>('#modal-inup-position-title').root(modal).one(),
+      inputRate: query<HTMLInputElement>('#number--modal-inup-position--rate').root(modal).one(),
+      selectPositionId: query<HTMLSelectElement>('#select--modal-inup-position--positionId').root(modal).one(),
+    }
+  }
+
+
+  #onSubmitInUpPosition(e: SubmitEvent) {
+    e.preventDefault()
+
+    const result = this.inUpPosition.form.validateForm()
+
+    if (!result.success) return
+
+    this.#onSubmitPositionSuccess(result.data)
+  }
+
+
+  #onSubmitPositionSuccess(data: typeof inUpStaffPositionValidator.$typeData) {
+    const isEdit = Boolean(this.inUpPosition.editPositonId)
+
+    this.#onSubmitPositionDomUpdate(data)
+
+    this.#setAccordionBodyHeight()
+
+    showToast({
+      value: `Successfully ${isEdit ? 'updated' : 'added'} position!`,
+      variant: 'success',
+    })
+
+    this.positionsLabel.classList.remove('hidden')
+    this.elPositions.classList.remove('hidden')
+    toggleModalDom(this.inUpPosition.modal)
+    this.inUpPosition.form.resetForm()
+
+    // Reset edit state so the next "Add Position" click starts clean.
+    this.inUpPosition.editPositonId = undefined
+    this.inUpPosition.btnSubmit.textContent = 'Add Position'
+    this.inUpPosition.modalTitle.textContent = 'Add Position'
+  }
+
+
+  #onSubmitPositionDomUpdate(data: typeof inUpStaffPositionValidator.$typeData) {
+    const staffPosition = enumStaffPositions.get(Number(data.positionId))
+    if (!staffPosition) throw new Error('!staffPosition')
+
+    const isEdit = Boolean(this.inUpPosition.editPositonId)
+    const positionId = isEdit && this.inUpPosition.editPositonId
+      ? this.inUpPosition.editPositonId
+      : crypto.randomUUID()
+
+    this.inUpPosition.positions.set(positionId, data)
+
+    const ariaLabeledBy = `r${positionId}-description`
+
+    // Position of this item in the list — used for the `data-count` badge.
+    // Equivalent to `items.size` on create; correct (stable) on edit.
+    const itemIndex = Array.from(this.inUpPosition.positions.keys()).indexOf(positionId) + 1
+
+    // EDIT   -> resolve the existing element by id, mutate in place.
+    // CREATE -> resolve the template's first child, then clone-and-append.
+    const builder = isEdit
+      ? dom<HTMLLIElement>('one', '#position-' + positionId)
+      : dom<HTMLLIElement>('one', '#template-position', HTMLLIElement)
+
+    builder
+      .on('[data-rate]', el => el.textContent = toUSD(data.rate))
+      .on('[data-count]', el => el.textContent = String(itemIndex))
+      .on('[data-description]', el => {
+        el.id = ariaLabeledBy
+        el.textContent = staffPosition.value
+      })
+      .onSource(el => {
+        el.setAttribute('aria-labelledby', ariaLabeledBy)
+        if (!isEdit) el.setAttribute('id', 'position-' + positionId) // id is already applied post on edit, only add it on create
+      })
+      .on('[data-delete-button]', el => {
+        el.setAttribute('data-position-id', positionId)
+        el.setAttribute('aria-label', `Delete position: ${staffPosition.value}`)
+      })
+      .on('[data-edit-button]', el => {
+        el.setAttribute('data-position-id', positionId)
+        el.setAttribute('aria-label', `Edit position: ${staffPosition.value}`)
+      })
+
+    if (!isEdit) {
+      builder.clone('append', this.elPositions)
+    }
+
+    builder.run()
+  }
+
+
+  #onPositionsClick(e: MouseEvent) {
+    const target = e.target as HTMLElement
+    const btn = target.closest<HTMLButtonElement>('[data-delete-button], [data-edit-button]')
+    if (!btn) return
+
+    const positionId = btn.getAttribute('data-position-id')
+    if (!positionId) return
+
+    const data = this.inUpPosition.positions.get(positionId)
+    if (!data) return
+
+    if (btn.matches('[data-delete-button]')) {
+      this.inUpPosition.deletePositonId = positionId
+      toggleModalDom(this.modalConfirm)
+    } else {
+      this.#openEditPositionModal(positionId, data)
+    }
+  }
+
+
+  #openEditPositionModal(editPositonId: string, data: typeof inUpStaffPositionValidator.$typeData) {
+    this.inUpPosition.editPositonId = editPositonId
+    this.inUpPosition.selectPositionId.value = String(data.positionId)
+    this.inUpPosition.inputRate.value = String(data.rate)
+    this.inUpPosition.btnSubmit.textContent = 'Edit Position'
+    this.inUpPosition.modalTitle.textContent = 'Edit Position'
+
+    toggleModalDom(this.inUpPosition.modal)
+  }
+
+
+  #setAccordionBodyHeight() {
+    this.accordionBody.style.height = 'auto'
+
+    requestAnimationFrame(() => {
+      this.accordionBody.style.height = this.accordionBody.getBoundingClientRect().height + 'px'
+    })
+  }
+
+
+  #binOnConfirmButtonClicked() {
+    onConfirmEvents.on('confirmButtonClicked', () => {
+      if (!this.inUpPosition.deletePositonId) throw new Error('!this.inUpPosition.deletePositonId')
+
+      query<HTMLDivElement>('#position-' + this.inUpPosition.deletePositonId).one().remove()
+
+      this.inUpPosition.positions.delete(this.inUpPosition.deletePositonId)
+
+      document.querySelectorAll('[data-count]').forEach((el, i) => {
+        el.textContent = String(i + 1)
+      })
+
+      toggleModalDom(this.modalConfirm)
+
+      if (!this.inUpPosition.positions.size) {
+        this.elPositions.classList.add('hidden')
+        this.positionsLabel.classList.add('hidden')
+      }
+
+      this.#setAccordionBodyHeight()
+    })
+  }
+
+
+  #bindInsertPositionButtons() {
+    query<HTMLButtonElement>('[data-insert-position-btn]').one().addEventListener('click', () => {
+      this.inUpPosition.elForm.reset()
+      this.inUpPosition.btnSubmit.textContent = 'Add Position'
+      this.inUpPosition.modalTitle.textContent = 'Add Position'
+      this.inUpPosition.editPositonId = undefined
+      toggleModalDom(this.inUpPosition.modal)
+    })
+  }
+}

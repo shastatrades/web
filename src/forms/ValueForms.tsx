@@ -1,6 +1,9 @@
 // web/src/forms/ValueForms.tsx
 
+import { Style } from 'hono/css'
 import type { FC } from 'hono/jsx'
+import { ModalConfirm } from '@hono-modal'
+import { olStyle } from '@src/lib/olStyle'
 import svgClose from '@src/svg/close.html?raw'
 import svgCheck from '@src/svg/check.html?raw'
 import svgPerson from '@src/svg/person.html?raw'
@@ -8,7 +11,7 @@ import { Field, type FieldOption } from '@hono-form'
 import svgBriefcase from '@src/svg/briefcase.html?raw'
 import { Accordion, AccordionItem } from '@hono-accordion'
 import { enumStaffPositions } from '@src/enums/staffPositions.enum'
-import { bindAccordionItems, onModalToggle } from '@hono-directives'
+import { bindAccordionItems, bindAddValue, onModalToggle } from '@hono-directives'
 
 
 export const ValueForms = (() => {
@@ -27,7 +30,7 @@ export const ValueForms = (() => {
   ]
 
   return <>
-    <div class="value-forms">
+    <div data-directive={bindAddValue()} class="value-forms">
       <div data-directive={bindAccordionItems()}>
         <Accordion items={[
           aiAddEmployeeBoard(),
@@ -36,7 +39,9 @@ export const ValueForms = (() => {
         ]} />
       </div>
 
-      <ModalAddPosition optionsStaffPositions={optionsStaffPositions} />
+      <Position />
+      <ModalInUpPosition optionsStaffPositions={optionsStaffPositions} />
+      <ModalConfirm message="Are you sure you'd love to delete this position?" />
     </div>
   </>
 }) satisfies FC
@@ -52,6 +57,8 @@ function aiAddEmployeeBoard(): AccordionItem {
       </div>
     </>,
     body: <>
+      <Style>{olStyle}</Style>
+
       <form class="form-card bg-white">
         <div class="title has-icon">
           <span class="icon" dangerouslySetInnerHTML={{ __html: svgPerson }}></span>
@@ -67,9 +74,13 @@ function aiAddEmployeeBoard(): AccordionItem {
 
         <Field name="phone" label="Phone Number *" type="tel" attrs={{ autocomplete: 'tel' }} prefix="add-employee-board" />
 
+        <div id="positions-label" class="hidden">Positions</div>
+
+        <ol id="positions" class="styled hidden" aria-labelledby="positions-label"></ol>
+
         <div class="even">
-          <button data-directive={onModalToggle('modal-add-position')} type="button" class="orange">Add Position</button>
-          <button type="submit" class="primary">Add Employee / Board Member</button>
+          <button data-insert-position-btn type="button" class="orange">Add Position</button>
+          <button type="submit" class="primary">Add Person</button>
         </div>
       </form>
     </>
@@ -77,18 +88,18 @@ function aiAddEmployeeBoard(): AccordionItem {
 }
 
 
-const ModalAddPosition = (({ optionsStaffPositions }) => {
+const ModalInUpPosition = (({ optionsStaffPositions }) => {
   return <>
-    <div id="modal-add-position" aria-labelledby="modal-add-position-title" class="modal-wrapper modal-hidden" role="dialog" aria-modal="true">
-      <button data-directive={onModalToggle('modal-add-position')} class="backdrop" type="button" />
+    <div id="modal-inup-position" aria-labelledby="modal-inup-position-title" class="modal-wrapper modal-hidden" role="dialog" aria-modal="true">
+      <button data-directive={onModalToggle('modal-inup-position')} class="backdrop" type="button" />
 
       <div class="modal">
         <div class="header">
-          <span id="modal-add-position-title">Add Position</span>
+          <span id="modal-inup-position-title">Add Position</span>
           <button
             class="close"
             type="button"
-            data-directive={onModalToggle('modal-add-position')}
+            data-directive={onModalToggle('modal-inup-position')}
             dangerouslySetInnerHTML={{ __html: svgClose }} />
         </div>
 
@@ -97,13 +108,13 @@ const ModalAddPosition = (({ optionsStaffPositions }) => {
 
             <Field
               type="select"
-              prefix="modal-add-position"
+              prefix="modal-inup-position"
               name="positionId"
               label="Position *"
               options={optionsStaffPositions}
             />
 
-            <Field type="number" name="rate" prefix="modal-add-position" label="Hourly Rate ($ USD) *" placeholder="16.90" attrs={{ step: 'any', inputmode: 'decimal' }} />
+            <Field type="number" name="rate" prefix="modal-inup-position" label="Hourly Rate ($ USD) *" placeholder="16.90" attrs={{ step: 'any', inputmode: 'decimal' }} />
 
             <div class="note blue">
               <span class="ic" aria-hidden="true">i</span>
@@ -117,6 +128,29 @@ const ModalAddPosition = (({ optionsStaffPositions }) => {
     </div>
   </>
 }) satisfies FC<{ optionsStaffPositions: FieldOption[] }>
+
+
+const Position = (() => {
+  return <>
+    <template id="template-position">
+      <li data-li>
+        <header>
+          <span data-count class="count" aria-hidden="true" />
+          <div class="main">
+            <h2 data-description class="description" />
+            <p class="meta">
+              <span data-rate class="amt" />
+            </p>
+          </div>
+          <div class="actions">
+            <button data-edit-button type="button" class="btn edit">Edit</button>
+            <button data-delete-button type="button" class="btn del">Delete</button>
+          </div>
+        </header>
+      </li>
+    </template>
+  </>
+}) satisfies FC
 
 
 function aiAddPosition({ optionsPeople, optionsStaffPositions }: {optionsPeople: FieldOption[], optionsStaffPositions: FieldOption[]}): AccordionItem {

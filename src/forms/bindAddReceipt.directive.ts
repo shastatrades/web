@@ -23,8 +23,8 @@ class AddReceipt {
   receiptItemLabel = query<HTMLDivElement>('#receipt-items-label').one()
   accordionBody = query<HTMLDivElement>('#accordion-body-add-receipt').one()
   inUpReceiptItem: {
-    el: HTMLFormElement,
     modal: HTMLDivElement,
+    elForm: HTMLFormElement,
     modalTitle: HTMLSpanElement,
     btnSubmit: HTMLButtonElement,
     editReceiptItemId?: string,
@@ -44,7 +44,7 @@ class AddReceipt {
   constructor(el: HTMLDivElement) {
     this.inUpReceiptItem = this.#getInUpReceiptItem(el)
 
-    this.inUpReceiptItem.el.addEventListener('submit', e => this.#onSubmitReceiptItem(e))
+    this.inUpReceiptItem.elForm.addEventListener('submit', e => this.#onSubmitReceiptItem(e))
 
     this.#bindCreateReceiptItemButtons()
 
@@ -65,23 +65,23 @@ class AddReceipt {
 
 
   #getInUpReceiptItem(el: HTMLDivElement) {
-    const inUpReceiptItemModal = query<HTMLDivElement>('#modal-receipt-item').root(el).one()
-    const elInupReceiptItem = query<HTMLFormElement>('form').root(inUpReceiptItemModal).one()
+    const modal = query<HTMLDivElement>('#modal-receipt-item').root(el).one()
+    const elForm = query<HTMLFormElement>('form').root(modal).one()
 
     return {
+      modal,
+      elForm,
       items: new Map(),
-      el: elInupReceiptItem,
-      modal: inUpReceiptItemModal,
-      form: new FormUtil(elInupReceiptItem, inUpReceiptItemValidator),
-      divUsefulLife: query<HTMLDivElement>('#useful-life').root(inUpReceiptItemModal).one(),
-      btnSubmit: query<HTMLButtonElement>('button[type="submit"]').root(inUpReceiptItemModal).one(),
-      modalTitle: query<HTMLSpanElement>('#modal-receipt-item-title').root(inUpReceiptItemModal).one(),
-      inputAmount: query<HTMLInputElement>('#number--add-receipt--amount').root(inUpReceiptItemModal).one(),
-      selectFund: query<HTMLSelectElement>('#select--add-receipt--fundId').root(inUpReceiptItemModal).one(),
-      inputDescription: query<HTMLInputElement>('#text--add-receipt--description').root(inUpReceiptItemModal).one(),
-      selectLedgerAccount: query<HTMLSelectElement>('#select--add-receipt--ledgerAccountId').root(inUpReceiptItemModal).one(),
-      selectFunctionalClassId: query<HTMLSelectElement>('#select--add-receipt--functionalClassId').root(inUpReceiptItemModal).one(),
-      selectAssetUsefulLifeId: query<HTMLSelectElement>('#select--add-receipt--assetUsefulLifeId').root(inUpReceiptItemModal).one(),
+      form: new FormUtil(elForm, inUpReceiptItemValidator),
+      divUsefulLife: query<HTMLDivElement>('#useful-life').root(modal).one(),
+      btnSubmit: query<HTMLButtonElement>('button[type="submit"]').root(modal).one(),
+      modalTitle: query<HTMLSpanElement>('#modal-receipt-item-title').root(modal).one(),
+      inputAmount: query<HTMLInputElement>('#number--add-receipt--amount').root(modal).one(),
+      selectFund: query<HTMLSelectElement>('#select--add-receipt--fundId').root(modal).one(),
+      inputDescription: query<HTMLInputElement>('#text--add-receipt--description').root(modal).one(),
+      selectLedgerAccount: query<HTMLSelectElement>('#select--add-receipt--ledgerAccountId').root(modal).one(),
+      selectFunctionalClassId: query<HTMLSelectElement>('#select--add-receipt--functionalClassId').root(modal).one(),
+      selectAssetUsefulLifeId: query<HTMLSelectElement>('#select--add-receipt--assetUsefulLifeId').root(modal).one(),
     }
   }
 
@@ -132,8 +132,8 @@ class AddReceipt {
     if (!functionalClass) throw new Error('!functionalClass')
 
     const isEdit = Boolean(this.inUpReceiptItem.editReceiptItemId)
-    const receiptItemId = isEdit
-      ? this.inUpReceiptItem.editReceiptItemId!
+    const receiptItemId = isEdit && this.inUpReceiptItem.editReceiptItemId!
+      ? this.inUpReceiptItem.editReceiptItemId
       : crypto.randomUUID()
 
     this.inUpReceiptItem.items.set(receiptItemId, data)
@@ -151,7 +151,7 @@ class AddReceipt {
     // CREATE -> resolve the template's first child, then clone-and-append.
     const builder = isEdit
       ? dom<HTMLLIElement>('one', '#rcpt-item-' + receiptItemId)
-      : dom<HTMLLIElement>('one', '#receipt-item', HTMLLIElement)
+      : dom<HTMLLIElement>('one', '#template-receipt-item', HTMLLIElement)
 
     builder
       .on('[data-amount]', el => el.textContent = toUSD(data.amount))
@@ -166,18 +166,14 @@ class AddReceipt {
       })
       .onSource(el => {
         el.setAttribute('aria-labelledby', ariaLabeledBy)
-        // id is already correct on edit; only stamp it on create.
-        if (!isEdit) el.setAttribute('id', 'rcpt-item-' + receiptItemId)
-        // toggle (not add) so an edited amount can un-capitalize an item too.
-        el.classList.toggle('is-asset', data.amount > 2500)
+        if (!isEdit) el.setAttribute('id', 'rcpt-item-' + receiptItemId)  // id is already applied post on edit, only add it on create
+        el.classList.toggle('gold', data.amount > 2500) // toggle (not add) so an edited amount can un-capitalize an item too
       })
       .on('[data-useful-life-value]', el => {
         el.textContent = assetUsefulLife
           ? `${assetUsefulLife.value}: ${assetUsefulLife.years} years (capitalized)`
           : 'Not capitalized b/c purchase price is under $2,500'
       })
-      // These two no longer attach listeners — delegation handles clicks.
-      // Just keep the identifying attributes fresh on edit.
       .on('[data-delete-button]', el => {
         el.setAttribute('data-receipt-item-id', receiptItemId)
         el.setAttribute('aria-label', `Delete receipt item: ${data.description}`)
@@ -266,7 +262,7 @@ class AddReceipt {
 
   #bindCreateReceiptItemButtons() {
     query<HTMLButtonElement>('[data-create-receipt-item-btn]').one().addEventListener('click', () => {
-      this.inUpReceiptItem.el.reset()
+      this.inUpReceiptItem.elForm.reset()
       this.inUpReceiptItem.divUsefulLife.classList.add('hidden')
       this.inUpReceiptItem.btnSubmit.textContent = 'Add Receipt Item'
       this.inUpReceiptItem.modalTitle.textContent = 'Add Receipt Item'

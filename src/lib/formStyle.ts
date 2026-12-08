@@ -83,6 +83,14 @@ export const formStyle = css`
       > * {
         flex: 1;
       }
+
+      @media (max-width: 480px) {
+        flex-direction: column;
+
+        button {
+          margin: 0;
+        }
+      }
     }
 
     .field {
@@ -124,6 +132,10 @@ export const formStyle = css`
         &.has-error:focus {
           box-shadow: 0 0 0 0.3rem rgba(255, 58, 58, 0.45) !important;
         }
+      }
+
+      input:disabled {
+        cursor: not-allowed;
       }
 
       select {

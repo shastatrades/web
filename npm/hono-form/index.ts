@@ -20,6 +20,7 @@ export * from './src/pipe/array.pipe'
 export * from './src/pipe/boolean.pipe'
 export * from './src/pipe/email.pipe'
 export * from './src/pipe/enoughContent.pipe'
+export * from './src/pipe/inputNumber.pipe'
 export * from './src/pipe/select.pipe'
 
 // vars

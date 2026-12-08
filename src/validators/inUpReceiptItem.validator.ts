@@ -1,11 +1,11 @@
-// web/src/validators/inUpReceiptItemV.validator.ts
+// web/src/validators/inUpReceiptItem.validator.ts
 
 import * as v from 'valibot'
 import { enumFunds } from '@src/enums/funds.enum'
-import { pipeEnoughContent, pipeSelect, Validator } from '@hono-form'
 import { enumAssetUsefulLives } from '@src/enums/assetUsefulLives.enum'
 import { addReceiptAccountOptions } from '@src/enums/ledgerAccounts.enum'
 import { enumFunctionalClasses } from '@src/enums/functionalClasses.enum'
+import { pipeSelect, pipeEnoughContent, pipeInputNumber, Validator } from '@hono-form'
 
 
 export const inUpReceiptItemValidator = new Validator(
@@ -30,13 +30,10 @@ export const inUpReceiptItemValidator = new Validator(
         errorMissing: 'Please provide a functional class',
         errorInvalid: 'Please provide a valid functional class',
       }),
-      amount: v.pipe(
-        v.string(),
-        v.trim(),
-        v.minLength(1, 'Please provide an amount'),
-        v.transform((s) => Number(s)),
-        v.finite('Please provide a valid amount'), // NaN / ±Infinity → invalid
-      ),
+      amount: pipeInputNumber({
+        errorMissing: 'Please provide a rate',
+        errorInvalid: 'Please provide a valid rate'
+      }),
       assetUsefulLifeId: pipeSelect({
         optional: true, // allows undefined to flow through to the forward
         values: enumAssetUsefulLives.array.map(v => String(v.id)),
