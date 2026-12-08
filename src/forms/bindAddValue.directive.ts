@@ -24,12 +24,12 @@ class AddValue {
     elForm: HTMLFormElement,
     modalTitle: HTMLSpanElement,
     btnSubmit: HTMLButtonElement,
-    editPositonId?: string,
-    deletePositonId?: string,
+    editPositonId?: number,
+    deletePositonId?: number,
     inputRate: HTMLInputElement,
     selectPositionId: HTMLSelectElement,
     form: typeof inUpStaffPositionValidator.$typeFormUtil,
-    positions: Map<string, typeof inUpStaffPositionValidator.$typeData>,
+    positions: Map<number, typeof inUpStaffPositionValidator.$typeData>,
   }
 
 
@@ -40,24 +40,12 @@ class AddValue {
 
     this.#bindInsertPositionButtons()
 
+    this.inUpPosition.inputRate.addEventListener('input', () => {
+      this.#setInputRate()
+    })
+
     this.inUpPosition.selectPositionId.addEventListener('change', () => {
-      const position = this.inUpPosition.selectPositionId.value
-        ? enumStaffPositions.get(Number(this.inUpPosition.selectPositionId.value))
-        : undefined
-
-      if (!position) this.inUpPosition.inputRate.disabled = false
-      else {
-        if (!position.supportsHourlyRate) {
-          this.inUpPosition.inputRate.value = '0.00'
-          this.inUpPosition.inputRate.disabled = true
-        } else if (this.inUpPosition.inputRate.value) {
-          this.inUpPosition.inputRate.value = ''
-          this.inUpPosition.inputRate.disabled = false
-        } else {
-          this.inUpPosition.inputRate.disabled = false
-        }
-      }
-
+      this.#setInputRate()
       this.inUpPosition.inputRate.dispatchEvent(new Event('input', { bubbles: true }))
     })
 
@@ -67,6 +55,21 @@ class AddValue {
     // listeners would either duplicate or capture stale closures. One
     // listener on the container survives all create/edit/delete operations.
     this.elPositions.addEventListener('click', e => this.#onPositionsClick(e))
+  }
+
+
+  #setInputRate() {
+    const position = this.inUpPosition.selectPositionId.value
+      ? enumStaffPositions.get(Number(this.inUpPosition.selectPositionId.value))
+      : undefined
+
+    if (position) {
+      if (!position.supportsHourlyRate) {
+        this.inUpPosition.inputRate.value = '0.00'
+      } else if (this.inUpPosition.inputRate.value === '0.00') {
+        this.inUpPosition.inputRate.value = ''
+      }
+    }
   }
 
 
@@ -126,27 +129,32 @@ class AddValue {
     const staffPosition = enumStaffPositions.get(Number(data.positionId))
     if (!staffPosition) throw new Error('!staffPosition')
 
-    const isEdit = Boolean(this.inUpPosition.editPositonId)
-    const positionId = isEdit && this.inUpPosition.editPositonId
-      ? this.inUpPosition.editPositonId
-      : crypto.randomUUID()
+    const isEdit = Boolean(this.inUpPosition.editPositonId) || this.inUpPosition.positions.has(staffPosition.id) // IF the edit button was clicked OR IF the current position has already been added
 
-    this.inUpPosition.positions.set(positionId, data)
+    this.inUpPosition.positions.set(staffPosition.id, data)
 
-    const ariaLabeledBy = `r${positionId}-description`
+    const ariaLabeledBy = `r${staffPosition.id}-description`
 
     // Position of this item in the list — used for the `data-count` badge.
     // Equivalent to `items.size` on create; correct (stable) on edit.
-    const itemIndex = Array.from(this.inUpPosition.positions.keys()).indexOf(positionId) + 1
+    const itemIndex = Array.from(this.inUpPosition.positions.keys()).indexOf(staffPosition.id) + 1
 
     // EDIT   -> resolve the existing element by id, mutate in place.
     // CREATE -> resolve the template's first child, then clone-and-append.
     const builder = isEdit
-      ? dom<HTMLLIElement>('one', '#position-' + positionId)
+      ? dom<HTMLLIElement>('one', '#position-' + staffPosition.id)
       : dom<HTMLLIElement>('one', '#template-position', HTMLLIElement)
 
     builder
-      .on('[data-rate]', el => el.textContent = toUSD(data.rate))
+      .on('[data-rate]', el => {
+        el.textContent = staffPosition.slug === 'coFounder'
+          ? 'Founding Member (Unpaid)'
+          : staffPosition.slug === 'trustee'
+          ? 'Trustee (Unpaid)'
+          : staffPosition.supportsHourlyRate
+          ? toUSD(data.rate) + ' / hour'
+          : 'Board Member (Volunteer)'
+      })
       .on('[data-count]', el => el.textContent = String(itemIndex))
       .on('[data-description]', el => {
         el.id = ariaLabeledBy
@@ -154,14 +162,14 @@ class AddValue {
       })
       .onSource(el => {
         el.setAttribute('aria-labelledby', ariaLabeledBy)
-        if (!isEdit) el.setAttribute('id', 'position-' + positionId) // id is already applied post on edit, only add it on create
+        if (!isEdit) el.setAttribute('id', 'position-' + staffPosition.id) // id is already applied post on edit, only add it on create
       })
       .on('[data-delete-button]', el => {
-        el.setAttribute('data-position-id', positionId)
+        el.setAttribute('data-position-id', String(staffPosition.id))
         el.setAttribute('aria-label', `Delete position: ${staffPosition.value}`)
       })
       .on('[data-edit-button]', el => {
-        el.setAttribute('data-position-id', positionId)
+        el.setAttribute('data-position-id', String(staffPosition.id))
         el.setAttribute('aria-label', `Edit position: ${staffPosition.value}`)
       })
 
@@ -178,7 +186,7 @@ class AddValue {
     const btn = target.closest<HTMLButtonElement>('[data-delete-button], [data-edit-button]')
     if (!btn) return
 
-    const positionId = btn.getAttribute('data-position-id')
+    const positionId = Number(btn.getAttribute('data-position-id'))
     if (!positionId) return
 
     const data = this.inUpPosition.positions.get(positionId)
@@ -193,7 +201,7 @@ class AddValue {
   }
 
 
-  #openEditPositionModal(editPositonId: string, data: typeof inUpStaffPositionValidator.$typeData) {
+  #openEditPositionModal(editPositonId: number, data: typeof inUpStaffPositionValidator.$typeData) {
     this.inUpPosition.editPositonId = editPositonId
     this.inUpPosition.selectPositionId.value = String(data.positionId)
     this.inUpPosition.inputRate.value = String(data.rate)
