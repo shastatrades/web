@@ -9,6 +9,7 @@ export const olStyle = css`
     padding: 0;
     margin: 0 0 var(--space-lite) 0;
     list-style: none;
+    counter-reset: position;
 
     li {
       width: 100%;
@@ -18,6 +19,7 @@ export const olStyle = css`
       box-shadow: 0 0.1rem 0.2rem rgba(16, 24, 40, 0.05), 0 1.2rem 2.8rem -1.6rem rgba(16, 24, 40, 0.24);
       overflow: hidden;
       transition: border-color 0.15s ease;
+      counter-increment: position;
       &:hover {
         border-color: #ccd4e1;
       }
@@ -51,6 +53,9 @@ export const olStyle = css`
           font-variant-numeric: tabular-nums;
           flex: 0 0 auto;
           border: 1px solid #0013272b;
+          &::before {
+            content: counter(position);
+          }
         }
 
         .main {

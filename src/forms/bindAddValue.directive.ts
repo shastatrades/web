@@ -19,6 +19,10 @@ class AddValue {
   modalConfirm = query<HTMLDivElement>('#modal-confirm').one()
   positionsLabel = query<HTMLDivElement>('#positions-label').one()
   accordionBody = query<HTMLDivElement>('#accordion-body-add-employee-board').one()
+  addPosition: {
+    inputRate: HTMLInputElement,
+    selectPositionId: HTMLSelectElement,
+  }
   inUpPosition: {
     modal: HTMLDivElement,
     elForm: HTMLFormElement,
@@ -40,35 +44,27 @@ class AddValue {
 
     this.#bindInsertPositionButtons()
 
-    this.inUpPosition.inputRate.addEventListener('input', () => {
-      this.#setInputRate()
-    })
+    this.addPosition = {
+      inputRate: query<HTMLInputElement>('#number--add-position--rate').root(el).one(),
+      selectPositionId: query<HTMLSelectElement>('#select--add-position--positionId').root(el).one(),
+    }
 
-    this.inUpPosition.selectPositionId.addEventListener('change', () => {
-      this.#setInputRate()
-      this.inUpPosition.inputRate.dispatchEvent(new Event('input', { bubbles: true }))
-    })
+    this.#bindPositionAndRateListeners()
 
     this.#binOnConfirmButtonClicked()
 
-    // Event delegation: item nodes get re-used during edit, so per-button
-    // listeners would either duplicate or capture stale closures. One
-    // listener on the container survives all create/edit/delete operations.
     this.elPositions.addEventListener('click', e => this.#onPositionsClick(e))
   }
 
 
-  #setInputRate() {
-    const position = this.inUpPosition.selectPositionId.value
-      ? enumStaffPositions.get(Number(this.inUpPosition.selectPositionId.value))
+  #setInputRate(elInput: HTMLInputElement, elSelect: HTMLSelectElement) {
+    const position = elSelect.value
+      ? enumStaffPositions.get(Number(elSelect.value))
       : undefined
 
     if (position) {
-      if (!position.supportsHourlyRate) {
-        this.inUpPosition.inputRate.value = '0.00'
-      } else if (this.inUpPosition.inputRate.value === '0.00') {
-        this.inUpPosition.inputRate.value = ''
-      }
+      if (!position.supportsHourlyRate) elInput.value = '0.00'
+      else if (elInput.value === '0.00') elInput.value = ''
     }
   }
 
@@ -135,10 +131,6 @@ class AddValue {
 
     const ariaLabeledBy = `r${staffPosition.id}-description`
 
-    // Position of this item in the list — used for the `data-count` badge.
-    // Equivalent to `items.size` on create; correct (stable) on edit.
-    const itemIndex = Array.from(this.inUpPosition.positions.keys()).indexOf(staffPosition.id) + 1
-
     // EDIT   -> resolve the existing element by id, mutate in place.
     // CREATE -> resolve the template's first child, then clone-and-append.
     const builder = isEdit
@@ -155,7 +147,6 @@ class AddValue {
           ? toUSD(data.rate) + ' / hour'
           : 'Board Member (Volunteer)'
       })
-      .on('[data-count]', el => el.textContent = String(itemIndex))
       .on('[data-description]', el => {
         el.id = ariaLabeledBy
         el.textContent = staffPosition.value
@@ -220,6 +211,29 @@ class AddValue {
     })
   }
 
+  #bindPositionAndRateListeners() {
+    this.inUpPosition.inputRate.addEventListener('input', () => {
+      this.#setInputRate(this.inUpPosition.inputRate, this.inUpPosition.selectPositionId)
+    })
+
+    this.addPosition.inputRate.addEventListener('input', () => {
+      this.#setInputRate(this.addPosition.inputRate, this.addPosition.selectPositionId)
+    })
+
+    this.inUpPosition.selectPositionId.addEventListener('change', () => {
+      this.#getPositionListener(this.inUpPosition.inputRate, this.inUpPosition.selectPositionId)
+    })
+
+    this.addPosition.selectPositionId.addEventListener('change', () => {
+      this.#getPositionListener(this.addPosition.inputRate, this.addPosition.selectPositionId)
+    })
+  }
+
+  #getPositionListener(input: HTMLInputElement, select: HTMLSelectElement) {
+    this.#setInputRate(input, select)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+
 
   #binOnConfirmButtonClicked() {
     onConfirmEvents.on('confirmButtonClicked', () => {
@@ -228,10 +242,6 @@ class AddValue {
       query<HTMLDivElement>('#position-' + this.inUpPosition.deletePositonId).one().remove()
 
       this.inUpPosition.positions.delete(this.inUpPosition.deletePositonId)
-
-      document.querySelectorAll('[data-count]').forEach((el, i) => {
-        el.textContent = String(i + 1)
-      })
 
       toggleModalDom(this.modalConfirm)
 

@@ -143,10 +143,6 @@ class AddReceipt {
       ? enumAssetUsefulLives.get(Number(data.assetUsefulLifeId))
       : null
 
-    // Position of this item in the list — used for the `data-count` badge.
-    // Equivalent to `items.size` on create; correct (stable) on edit.
-    const itemIndex = Array.from(this.inUpReceiptItem.items.keys()).indexOf(receiptItemId) + 1
-
     // EDIT   -> resolve the existing element by id, mutate in place.
     // CREATE -> resolve the template's first child, then clone-and-append.
     const builder = isEdit
@@ -156,7 +152,6 @@ class AddReceipt {
     builder
       .on('[data-amount]', el => el.textContent = toUSD(data.amount))
       .on('[data-fund]', el => el.textContent = `${fund.value}: ${fund.description}`)
-      .on('[data-count]', el => el.textContent = String(itemIndex))
       .on('[data-asset-chip]', el => el.classList.toggle('hidden', !Boolean(assetUsefulLife)))
       .on('[data-ledger-account]', el => el.textContent = `${ledgerAccount.id} · ${ledgerAccount.value}: ${ledgerAccount.description}`)
       .on('[data-functional-class]', el => el.textContent = `${functionalClass.value}: ${functionalClass.description} (e.g., ${functionalClass.examples})`)
@@ -243,10 +238,6 @@ class AddReceipt {
       query<HTMLDivElement>('#rcpt-item-' + this.inUpReceiptItem.deleteReceiptItemId).one().remove()
 
       this.inUpReceiptItem.items.delete(this.inUpReceiptItem.deleteReceiptItemId)
-
-      document.querySelectorAll('[data-count]').forEach((el, i) => {
-        el.textContent = String(i + 1)
-      })
 
       toggleModalDom(this.modalConfirm)
 

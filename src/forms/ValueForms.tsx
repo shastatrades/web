@@ -1,6 +1,6 @@
 // web/src/forms/ValueForms.tsx
 
-import { Style } from 'hono/css'
+import { css, Style } from 'hono/css'
 import type { FC } from 'hono/jsx'
 import { ModalConfirm } from '@hono-modal'
 import { olStyle } from '@src/lib/olStyle'
@@ -33,9 +33,9 @@ export const ValueForms = (() => {
     <div data-directive={bindAddValue()} class="value-forms">
       <div data-directive={bindAccordionItems()}>
         <Accordion items={[
-          aiAddEmployeeBoard(),
+          aiAddValue({ optionsPeople, optionsStaffPositions }),
           aiAddPosition({ optionsPeople, optionsStaffPositions }),
-          aiAddValue(optionsPeople),
+          aiAddEmployeeBoard(),
         ]} />
       </div>
 
@@ -135,7 +135,7 @@ const Position = (() => {
     <template id="template-position">
       <li data-li>
         <header>
-          <span data-count class="count" aria-hidden="true" />
+          <span class="count" aria-hidden="true" />
           <div class="main">
             <h2 data-description class="description" />
             <p class="meta">
@@ -199,7 +199,7 @@ function aiAddPosition({ optionsPeople, optionsStaffPositions }: {optionsPeople:
 }
 
 
-function aiAddValue(optionsPeople: FieldOption[]): AccordionItem {
+function aiAddValue({ optionsPeople, optionsStaffPositions }: { optionsPeople: FieldOption[], optionsStaffPositions: FieldOption[] }): AccordionItem {
   return {
     namespace: 'add-value',
     header: <>
@@ -218,10 +218,33 @@ function aiAddValue(optionsPeople: FieldOption[]): AccordionItem {
         <Field
           type="select"
           name="personId"
-          prefix="aadd-position"
+          prefix="add-value"
           label="Person *"
           options={optionsPeople}
         />
+
+        <Field
+          type="select"
+          prefix="add-value"
+          name="positionId"
+          label="Position *"
+          options={optionsStaffPositions}
+        />
+
+        <Field type="date" name="startDate" prefix="add-value" label="Date *" now={true} />
+
+        <Field type="number" name="hours" prefix="add-value" label="Hours Worked *" placeholder="6.25" attrs={{ step: '0.25', min: '0.25', inputmode: 'decimal' }} />
+
+        <div class="note blue">
+          <span class="ic" aria-hidden="true">i</span>
+          <span>0.25 hours = 15 minutes</span>
+        </div>
+
+        <Field type="textarea" name="hours" prefix="add-value" label="Description *" placeholder="Completed framing for Betty Vance's accessible ramp " />
+
+        <Field type="file" label="Photos: (Before / During / After)" name="img1" prefix="add-value" />
+        <Field type="file" name="img2" prefix="add-value" />
+        <Field type="file" name="img3" prefix="add-value" />
 
         <button type="submit" class="primary">Add Value</button>
       </form>

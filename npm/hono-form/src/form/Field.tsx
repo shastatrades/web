@@ -14,6 +14,7 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
   switch (props.type) {
     case 'tel':
     case 'text':
+    case 'date':
     case 'file':
     case 'email':
     case 'number':
@@ -28,9 +29,8 @@ export const Field: FC<FieldProps> = (props: FieldProps) => {
         placeholder={props.type === 'file' ? '' : (props.placeholder ?? '')}
         aria-describedby={errorID}
         aria-required={props.required ? "true" : undefined}
-        {
-        ...((props.type === 'datetime-local' && props.now) && { 'data-directive': localNow() })
-        } />
+        {...((props.type === 'date' || props.type === 'datetime-local') && props.now && props.value == null && { 'data-directive': localNow() })}
+        />
       break
     case 'textarea':
       field = <>
@@ -131,7 +131,7 @@ export type FieldProps =
   | FieldPropsSelect
   | FieldPropsCheckbox
   | FieldPropsSimple
-  | FieldPropsDateTimeLocal
+  | FieldPropsDate
 
 
 type FieldPropsBase = {
@@ -172,7 +172,7 @@ type FieldPropsCheckbox = FieldPropsBase & {
   options: readonly FieldOption[],
 }
 
-type FieldPropsDateTimeLocal = FieldPropsBase & FieldPropsValue & {
-  type: 'datetime-local',
+type FieldPropsDate = FieldPropsBase & FieldPropsValue & {
+  type: 'date' | 'datetime-local',
   now?: boolean,
 }

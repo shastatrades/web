@@ -102,7 +102,7 @@ const ReceiptItem = (() => {
     <template id="template-receipt-item">
       <li data-rcpt>
         <header>
-          <span data-count class="count" aria-hidden="true" />
+          <span class="count" aria-hidden="true" />
           <div class="main">
             <h2 data-description class="description" />
             <p class="meta">

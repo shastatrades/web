@@ -47,7 +47,7 @@ export default new Hono()
               <div class="bg"></div>
               <div class="header">
                 <h1>Forms</h1>
-                <div class="sub-title">Inputs to help us track what's happening</div>
+                <div class="sub-title">Inputs that help us track what's happening</div>
               </div>
             </div>
 
